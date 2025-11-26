@@ -1,0 +1,51 @@
+# Helm
+charts/
+*.tgz
+Chart.lock
+
+# Secrets (never commit)
+**/secrets.yaml
+**/secrets/
+*.enc.yaml
+*.sealed.yaml
+
+# IDE
+.idea/
+.vscode/
+*.swp
+*.swo
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Temporary files
+*.tmp
+*.temp
+*.bak
+
+# Kubeconfig
+kubeconfig
+.kube/
+
+# Terraform (if used)
+.terraform/
+*.tfstate
+*.tfstate.*
+terraform.tfvars
+
+# Local environment files
+.env
+.env.local
+*.local.yaml
+
+# Documentation files
+README.md
+**/README.md
+SUMMARY.md
+QUICK_START.md
+CONFIGURATION_CHECKLIST.md
+devops_deployment_guide.md
+*.README.md
+
+.git
