@@ -1,0 +1,31 @@
+# Strimzi Kafka Operator Configuration for AKS
+strimzi-kafka-operator:
+  replicas: 1
+
+  image:
+    registry: quay.io
+    repository: strimzi
+    name: operator
+    tag: "0.38.0"
+    pullPolicy: IfNotPresent
+
+  resources:
+    requests:
+      cpu: 200m
+      memory: 384Mi
+    limits:
+      cpu: 1000m
+      memory: 512Mi
+
+  # Watch all namespaces
+  watchAnyNamespace: true
+
+  # Log level
+  logLevel: INFO
+
+  # Feature gates
+  featureGates: ""
+
+  # Node selector
+  nodeSelector:
+    kubernetes.io/os: linux

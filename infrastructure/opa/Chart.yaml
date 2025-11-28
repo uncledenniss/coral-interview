@@ -1,0 +1,11 @@
+apiVersion: v2
+name: opa-gatekeeper
+description: Open Policy Agent Gatekeeper for Kubernetes policy enforcement
+type: application
+version: 0.1.0
+appVersion: "3.14.0"
+
+dependencies:
+  - name: gatekeeper
+    version: "3.14.0"
+    repository: "https://open-policy-agent.github.io/gatekeeper/charts"

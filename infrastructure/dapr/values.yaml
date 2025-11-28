@@ -1,0 +1,81 @@
+# Dapr Configuration for AKS
+dapr:
+  # Global settings
+  global:
+    registry: docker.io/daprio
+    tag: "1.12.0"
+    imagePullPolicy: IfNotPresent
+    ha:
+      enabled: true
+      replicaCount: 3
+    prometheus:
+      enabled: true
+      port: 9090
+    mtls:
+      enabled: true
+      workloadCertTTL: 24h
+      allowedClockSkew: 15m
+
+  # Dapr operator
+  dapr_operator:
+    replicaCount: 3
+    resources:
+      requests:
+        cpu: 100m
+        memory: 128Mi
+      limits:
+        cpu: 500m
+        memory: 256Mi
+    watchInterval: 0
+    maxPodRestartsPerMinute: 20
+
+  # Dapr placement
+  dapr_placement:
+    replicaCount: 3
+    resources:
+      requests:
+        cpu: 100m
+        memory: 128Mi
+      limits:
+        cpu: 500m
+        memory: 256Mi
+    logLevel: info
+
+  # Dapr sentry (certificate authority)
+  dapr_sentry:
+    replicaCount: 3
+    resources:
+      requests:
+        cpu: 100m
+        memory: 128Mi
+      limits:
+        cpu: 500m
+        memory: 256Mi
+    trustDomain: cluster.local
+    logLevel: info
+
+  # Dapr sidecar injector
+  dapr_sidecar_injector:
+    replicaCount: 3
+    resources:
+      requests:
+        cpu: 100m
+        memory: 128Mi
+      limits:
+        cpu: 500m
+        memory: 256Mi
+    sidecarImage: daprio/daprd:1.12.0
+    sidecarImagePullPolicy: IfNotPresent
+    logLevel: info
+
+  # Dashboard
+  dapr_dashboard:
+    enabled: true
+    replicaCount: 1
+    resources:
+      requests:
+        cpu: 50m
+        memory: 64Mi
+      limits:
+        cpu: 200m
+        memory: 128Mi

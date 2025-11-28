@@ -1,0 +1,50 @@
+apiVersion: argoproj.io/v1alpha1
+kind: AppProject
+metadata:
+  name: infrastructure
+  namespace: argocd
+  finalizers:
+    - resources-finalizer.argocd.argoproj.io
+spec:
+  description: Infrastructure components for AKS cluster
+
+  sourceRepos:
+    - 'https://github.com/uncledenniss/interview.git'
+    - 'https://charts.apiseven.com'
+    - 'https://open-policy-agent.github.io/gatekeeper/charts'
+    - 'https://charts.yugabyte.com'
+    - 'https://strimzi.io/charts/'
+    - 'https://kedacore.github.io/charts'
+    - 'https://dapr.github.io/helm-charts/'
+
+  destinations:
+    - namespace: apisix
+      server: https://kubernetes.default.svc
+    - namespace: opa-system
+      server: https://kubernetes.default.svc
+    - namespace: yugabyte
+      server: https://kubernetes.default.svc
+    - namespace: kafka
+      server: https://kubernetes.default.svc
+    - namespace: keda
+      server: https://kubernetes.default.svc
+    - namespace: dapr-system
+      server: https://kubernetes.default.svc
+    - namespace: default
+      server: https://kubernetes.default.svc
+
+  clusterResourceWhitelist:
+    - group: '*'
+      kind: '*'
+
+  namespaceResourceWhitelist:
+    - group: '*'
+      kind: '*'
+
+  roles:
+    - name: infrastructure-admin
+      description: Admin access to infrastructure project
+      policies:
+        - p, proj:infrastructure:infrastructure-admin, applications, *, infrastructure/*, allow
+      groups:
+        - infrastructure-admins

@@ -1,0 +1,90 @@
+# YugabyteDB Configuration for AKS
+yugabyte:
+  # Image configuration
+  image:
+    repository: yugabytedb/yugabyte
+    tag: "2.20.1.0-b97"
+    pullPolicy: IfNotPresent
+
+  # Storage configuration for Azure
+  storage:
+    master:
+      count: 2
+      size: 50Gi
+      storageClass: "managed-premium"
+    tserver:
+      count: 2
+      size: 100Gi
+      storageClass: "managed-premium"
+
+  # Resource allocation
+  resource:
+    master:
+      requests:
+        cpu: 1
+        memory: 2Gi
+      limits:
+        cpu: 2
+        memory: 4Gi
+    tserver:
+      requests:
+        cpu: 2
+        memory: 4Gi
+      limits:
+        cpu: 4
+        memory: 8Gi
+
+  # Replication configuration
+  replicas:
+    master: 3
+    tserver: 3
+
+  # Partition configuration
+  partition:
+    master: 3
+    tserver: 3
+
+  # Gflags for performance tuning
+  gflags:
+    master:
+      default_memory_limit_to_ram_ratio: "0.85"
+    tserver:
+      default_memory_limit_to_ram_ratio: "0.85"
+      cql_proxy_bind_address: "0.0.0.0:9042"
+      pgsql_proxy_bind_address: "0.0.0.0:5433"
+
+  # Enable TLS
+  tls:
+    enabled: false  # Enable in production
+
+  # Authentication
+  authCredentials:
+    ysql:
+      user: yugabyte
+      password: ""  # Set via sealed secret
+      database: yugabyte
+    ycql:
+      user: cassandra
+      password: ""  # Set via sealed secret
+
+  # Service configuration - use chart defaults
+  # Services will be created automatically by the Helm chart
+  enableLoadBalancer: false
+
+  # Pod disruption budget
+  podDisruptionBudget:
+    master:
+      maxUnavailable: 1
+    tserver:
+      maxUnavailable: 1
+
+  # Anti-affinity for high availability
+  podAntiAffinity:
+    preferredDuringSchedulingIgnoredDuringExecution:
+      - weight: 100
+        podAffinityTerm:
+          topologyKey: "kubernetes.io/hostname"
+
+  # Node selector
+  nodeSelector:
+    kubernetes.io/os: linux

@@ -1,0 +1,68 @@
+# OPA Gatekeeper Configuration for AKS
+gatekeeper:
+  replicas: 3
+
+  auditInterval: 60
+  constraintViolationsLimit: 20
+  auditFromCache: false
+  auditChunkSize: 500
+
+  image:
+    repository: openpolicyagent/gatekeeper
+    tag: v3.14.0
+    pullPolicy: IfNotPresent
+
+  podAnnotations: {}
+
+  resources:
+    requests:
+      cpu: 100m
+      memory: 256Mi
+    limits:
+      cpu: 1000m
+      memory: 512Mi
+
+  # Mutation webhook configuration
+  mutation:
+    enabled: true
+
+  # Audit configuration
+  audit:
+    resources:
+      requests:
+        cpu: 100m
+        memory: 256Mi
+      limits:
+        cpu: 1000m
+        memory: 512Mi
+
+  # Validation webhook configuration
+  validatingWebhookCheckIgnoreFailurePolicy: Fail
+  validatingWebhookFailurePolicy: Fail
+  validatingWebhookTimeoutSeconds: 3
+
+  # PodDisruptionBudget
+  pdb:
+    controllerManager:
+      minAvailable: 1
+
+  # Node selector for AKS
+  nodeSelector:
+    kubernetes.io/os: linux
+
+  # Tolerations
+  tolerations: []
+
+  # Affinity
+  affinity:
+    podAntiAffinity:
+      preferredDuringSchedulingIgnoredDuringExecution:
+        - weight: 100
+          podAffinityTerm:
+            labelSelector:
+              matchExpressions:
+                - key: app
+                  operator: In
+                  values:
+                    - gatekeeper
+            topologyKey: kubernetes.io/hostname

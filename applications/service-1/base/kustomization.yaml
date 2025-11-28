@@ -1,0 +1,23 @@
+apiVersion: kustomize.config.k8s.io/v1beta1
+kind: Kustomization
+
+metadata:
+  name: service-1
+
+commonLabels:
+  app: service-1
+  team: platform
+
+resources:
+  - deployment.yaml
+  - service.yaml
+  - serviceaccount.yaml
+  - hpa.yaml
+  - pdb.yaml
+  - configmap.yaml
+
+configMapGenerator:
+  - name: service-1-config
+    behavior: merge
+    literals:
+      - APP_ENV=base

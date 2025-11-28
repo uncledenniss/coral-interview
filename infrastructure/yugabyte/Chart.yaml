@@ -1,0 +1,11 @@
+apiVersion: v2
+name: yugabyte
+description: YugabyteDB distributed SQL database for AKS
+type: application
+version: 0.1.0
+appVersion: "2.20.1"
+
+dependencies:
+  - name: yugabyte
+    version: "2.20.1"
+    repository: "https://charts.yugabyte.com"

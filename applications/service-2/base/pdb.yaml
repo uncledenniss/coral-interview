@@ -1,0 +1,12 @@
+apiVersion: policy/v1
+kind: PodDisruptionBudget
+metadata:
+  name: service-2
+  labels:
+    app: service-2
+    team: platform
+spec:
+  minAvailable: 1
+  selector:
+    matchLabels:
+      app: service-2

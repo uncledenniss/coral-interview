@@ -1,0 +1,63 @@
+apiVersion: kustomize.config.k8s.io/v1beta1
+kind: Kustomization
+
+namespace: prod
+
+namePrefix: prod-
+
+commonLabels:
+  environment: prod
+
+resources:
+  - ../../base
+
+replicas:
+  - name: service-2
+    count: 3
+
+images:
+  - name: placeholder/service-2
+    newName: coralpay.azurecr.io/service-2
+    newTag: prod-v1.0.0
+
+configMapGenerator:
+  - name: service-2-config
+    behavior: merge
+    literals:
+      - APP_ENV=prod
+      - LOG_LEVEL=warn
+
+patches:
+  - target:
+      kind: Deployment
+      name: service-2
+    patch: |
+      - op: replace
+        path: /spec/template/spec/containers/0/resources/requests/cpu
+        value: 200m
+      - op: replace
+        path: /spec/template/spec/containers/0/resources/requests/memory
+        value: 512Mi
+      - op: replace
+        path: /spec/template/spec/containers/0/resources/limits/cpu
+        value: 1000m
+      - op: replace
+        path: /spec/template/spec/containers/0/resources/limits/memory
+        value: 1Gi
+  - target:
+      kind: HorizontalPodAutoscaler
+      name: service-2
+    patch: |
+      - op: replace
+        path: /spec/minReplicas
+        value: 3
+      - op: replace
+        path: /spec/maxReplicas
+        value: 20
+  - target:
+      kind: PodDisruptionBudget
+      name: service-2
+    patch: |
+      - op: replace
+        path: /spec/minAvailable
+        value: 2

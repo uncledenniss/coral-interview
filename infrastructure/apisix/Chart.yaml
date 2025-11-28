@@ -1,0 +1,19 @@
+apiVersion: v2
+name: apisix
+description: Apache APISIX API Gateway for AKS
+type: application
+version: 0.1.0
+appVersion: "3.8.0"
+
+dependencies:
+  - name: apisix
+    version: "2.6.0"
+    repository: "https://charts.apiseven.com"
+  - name: apisix-dashboard
+    version: "0.8.1"
+    repository: "https://charts.apiseven.com"
+    condition: dashboard.enabled
+  - name: apisix-ingress-controller
+    version: "0.14.0"
+    repository: "https://charts.apiseven.com"
+    condition: ingress-controller.enabled
